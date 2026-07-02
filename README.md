@@ -22,6 +22,7 @@ MedSure is a beautiful, responsive, and modern React web application designed to
 
 ## 🛠️ Tech Stack
 
+- **Language**: [JavaScript (ES6+)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 - **Framework**: [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Icons**: [Lucide React](https://lucide.dev/)
