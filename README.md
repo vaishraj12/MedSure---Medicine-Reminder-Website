@@ -33,7 +33,7 @@ MedSure is a beautiful, responsive, and modern React web application designed to
 ## 📂 Project Structure
 
 ```text
-medicine-reminder/
+Medicine-Reminder app/
 ├── src/
 │   ├── context/
 │   │   ├── AuthContext.jsx      # Handles login session and auth state
