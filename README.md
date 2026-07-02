@@ -52,6 +52,7 @@ medicine-reminder/
 │   ├── App.jsx                  # Root assembly and routing
 │   ├── main.jsx                 # Vite application entrypoint
 │   └── index.css                # Tailwind imports and theme overrides
+├── medIcon-Photoroom.png        # Application icon image asset
 ├── tailwind.config.js           # Theme and customized font setup
 └── package.json                 # Dependency versioning and scripts
 ```
