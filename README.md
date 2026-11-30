@@ -27,9 +27,9 @@ MedSure is a full-stack medicine reminder application that helps users manage th
 ![Medication Progress](screenshots/progress-page.png)
 ![Progress](screenshots/progress-page-extended.png)
 
-### Calender
-![Calender](screenshots/Calender-page.png)
-![Calender page](screenshots/Calender-page-extended.png)
+### Calendar
+![Calendar](screenshots/Calender-page.png)
+![Calendar page](screenshots/Calender-page-extended.png)
 
 ### AI Assistant
 ![AI Assistant](screenshots/Assistant-page.png)
