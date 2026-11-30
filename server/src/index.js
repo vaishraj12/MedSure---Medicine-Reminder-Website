@@ -8,7 +8,6 @@ import authRoutes from './routes/auth.js';
 import medicineRoutes from './routes/medicines.js';
 import logRoutes from './routes/logs.js';
 import chatRoutes from './routes/chat.js';
-import { warmUp } from './ai/llm.js';
 
 const app = express();
 
@@ -35,9 +34,8 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server running on http://localhost:${process.env.PORT}`);
-  warmUp(); // load the AI model into memory in the background
-  // Ollama unloads idle models after about 5 minutes, so ping it every 4 minutes
-  setInterval(() => warmUp(true), 4 * 60 * 1000).unref();
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

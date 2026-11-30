@@ -1,102 +1,171 @@
-# MedSure - Medicine Reminder & Health Companion
 
-MedSure is a beautiful, responsive, and modern React web application designed to help users manage their medications, trace schedules, log medication history, and receive Browser Notifications when it is time to take pills.
+# MedSure – Medicine Reminder & Health Companion
 
-## 🚀 Features
+MedSure is a full-stack medicine reminder application that helps users manage their medication schedules, record daily doses, monitor medication progress, and interact with an AI-powered assistant.
 
-- **🔒 Mock Authentication**: Minimal login screen (Name and Email) using React Context to persist user sessions in memory.
-- **📊 Interactive Dashboard**:
-  - Track medications due today.
-  - Log status of each medicine as **Taken** or **Skipped**.
-  - Visual status progress bar indicating today's completion rate.
-- **📅 Interactive Calendar View**: Check upcoming / past medication schedules by selecting custom calendar dates.
-- **💊 Medication Management**: Add, edit, or delete medications specifying:
-  - Medicine Name & Dosage.
-  - Frequencies: *Daily*, *Weekly*, or *Biweekly*.
-  - Start Date & Alert Time.
-- **🔔 Native Browser Notifications**: Prompts permissions on load and triggers HTML5 desktop notification alerts exactly on scheduled timings using custom hook scheduler.
-- **💾 LocalStorage Persistence**: Automatically saves medication configurations and daily action logs directly on the browser.
-- **🎨 Premium Responsive UI**: Fully responsive Tailwind CSS layout with a sleek navigation sidebar for desktop and mobile viewports, plus micro-animations and custom HSL colors.
+## Features
 
----
+- **User Authentication:** Register and log in securely.
+- **Medicine Management:** Add, edit, and delete medicines, with support for bulk entry.
+- **Medication Schedules:** Configure dosage and schedule details for medicines.
+- **Daily Dose Tracking:** View scheduled medicines and record doses as taken or skipped.
+- **Progress Monitoring:** Review medication progress and previous dose records.
+- **AI Assistant:** Ask medication-related questions through an assistant powered by a locally hosted language model.
 
-## 🛠️ Tech Stack
+## Screenshots
 
-- **Language**: [JavaScript (ES6+)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-- **Framework**: [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Build Tool**: Vite (under ESM specification)
+### Dashboard
+![MedSure Dashboard](screenshots/Dashboard.png)
+![Dashboard with Chat Bot](screenshots/Dashboard-with-chat-bot.png)
 
----
+### Add Medicine
+![Add Medicine](screenshots/Add-Medicine-Button.png)
+![Add Single Medicine](screenshots/Add-single-medicine.png)
+![Add List of Medicines](screenshots/Add-list-of-medicine.png)
 
-## 📂 Project Structure
+### Progress and History
+![Medication Progress](screenshots/progress-page.png)
+![Progress](screenshots/progress-page-extended.png)
+
+### Calender
+![Calender](screenshots/Calender-page.png)
+![Calender page](screenshots/Calender-page-extended.png)
+
+### AI Assistant
+![AI Assistant](screenshots/Assistant-page.png)
+
+
+## Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, Vite |
+| Styling | Tailwind CSS |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MySQL, MySQL2 |
+| Authentication | JWT, bcryptjs |
+| AI Integration | Ollama, OpenAI-compatible API |
+
+## Project Structure
 
 ```text
-Medicine-Reminder app/
-├── src/
-│   ├── context/
-│   │   ├── AuthContext.jsx      # Handles login session and auth state
-│   │   └── MedicineContext.jsx  # Manages CRUD, logs history, and date filtering
-│   ├── features/
-│   │   ├── AddMedicineForm.jsx  # Add & edit modal UI
-│   │   ├── CalendarView.jsx    # Monthly/date schedule viewer
-│   │   ├── Dashboard.jsx        # Today's medicines status and progress bar
-│   │   ├── LoginPage.jsx        # Login panel layout
-│   │   └── MedicineDetailsModal.jsx # Details overlay for individual drugs
-│   ├── hooks/
-│   │   └── useMedicineNotifications.js # Interval timer scheduler for alerts
-│   ├── utils/
-│   │   ├── dateUtils.js         # Date calculation helpers
-│   │   └── NotificationManager.js # Native Web notifications API wrapper
-│   ├── App.jsx                  # Root assembly and routing
-│   ├── main.jsx                 # Vite application entrypoint
-│   └── index.css                # Tailwind imports and theme overrides
-├── medIcon-Photoroom.png        # Application icon image asset
-├── tailwind.config.js           # Theme and customized font setup
-└── package.json                 # Dependency versioning and scripts
+Medicine-Reminder/
+├── client/
+│   ├── src/
+│   │   ├── context/
+│   │   ├── features/
+│   │   ├── hooks/
+│   │   ├── utils
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+|   ├── dev_log.txt   
+|   ├── eslint.config.js
+|   ├── index.html
+|   ├── medIcon-Photoroom.png
+|   ├── package-lock.json
+|   ├── package.json
+|   ├── postcss.config.js
+|   ├── tailwind.config.js
+|   ├── vercel.json
+│   └── vite.config.js
+│
+├──screenshots
+|
+├── server/
+│   ├── src/
+│   │   ├── ai/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── db.js
+│   │   ├── doses.js
+│   │   ├── index.js
+│   │   └── schedule.js
+│   ├── test/
+│   ├── package-lock.json
+│   └── package.json
+│
+├── README.md
+└── package.json
 ```
 
----
+## Application Architecture
 
-## ⚙️ Setup & Installation
+The following diagram provides a high-level overview of the application's architecture.
+
+```mermaid
+flowchart TD
+    A[React Frontend] -->|HTTP Requests| B[Express.js Backend]
+    B --> C[(MySQL Database)]
+    B --> D[Ollama Local LLM]
+```
+
+## Run Locally
 
 ### Prerequisites
 
-Make sure you have [Node.js](https://nodejs.org/) installed (v18 or higher is recommended) along with `npm`.
+- Node.js and npm
+- MySQL Server
+- Ollama
 
-### Installation Steps
+### 1. Clone the Repository
 
-1. **Navigate to the Project Directory**:
-   ```bash
-   cd medicine-reminder
-   ```
+```bash
+git clone https://github.com/vaishraj12/Medicine-Reminder.git
+cd Medicine-Reminder
+```
 
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
+### 2. Install Dependencies
 
-3. **Start Development Server**:
-   ```bash
-   npm run dev
-   ```
-   *The application will boot up at [http://localhost:5173](http://localhost:5173).*
+For the frontend:
 
-4. **Build for Production**:
-   ```bash
-   npm run build
-   ```
-   *Compiles lightweight production bundles inside the `dist/` directory.*
+```bash
+cd client
+npm install
+```
 
-5. **Preview Production Build**:
-   ```bash
-   npm run preview
-   ```
-   *Spins up a local host server to test the production build.*
+For the backend, open a separate terminal:
+
+```bash
+cd server
+npm install
+```
+
+### 3. Configure the Application
+
+Create a `.env` file inside the `server` directory and configure your local MySQL connection details and Ollama settings using the environment variable names expected by the backend.
+
+Never commit your `.env` file, database passwords, API keys, or other sensitive credentials to GitHub.
+
+### 4. Prepare the Database and AI Model
+
+- Create the MySQL database and required tables.
+- Make sure your MySQL server is running.
+- Make sure Ollama is running and the configured language model is available locally.
+
+### 5. Start the Application
+
+Start the backend from the `server` directory:
+
+```bash
+npm run dev
+```
+
+Start the frontend from the `client` directory in another terminal:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## Developer
+
+**Vaishnavi Singh**
+
+GitHub: [@vaishraj12](https://github.com/vaishraj12)
 
 ---
 
-## 🔒 License
-
-This project is open-source and available under the MIT License.
+*MedSure is an educational software project and is not a substitute for professional medical advice, diagnosis, or treatment.*

@@ -57,14 +57,20 @@ router.post('/', async (req, res) => {
     const reply = await chatCompletion({ messages });
     send('ai', { reply: (reply.content || '').trim() || R.unsupported(ctx) });
   } catch (err) {
-    console.error('Chat error:', err.message);
-    let error = 'Something went wrong while talking to the AI model.';
-    if (err.name === 'TimeoutError') error = 'The AI model took too long to answer. Please try again.';
-    else if (err.cause?.code === 'ECONNREFUSED' || err.message === 'fetch failed') {
-      error = "The AI model isn't reachable. Make sure Ollama is running.";
-    }
-    res.status(503).json({ error });
+  console.error('Chat error:', err.message);
+
+  let error = 'Our AI assistant is temporarily unavailable. Please try again later.';
+
+  if (err.message.includes('LLM error 503')) {
+    error = "I'm experiencing high demand right now. Please try again in a little while.";
+  } else if (err.name === 'TimeoutError') {
+    error = 'The AI assistant took too long to respond. Please try again.';
+  } else if (err.cause?.code === 'ECONNREFUSED' || err.message === 'fetch failed') {
+    error = 'Unable to connect to the AI service right now.';
   }
+
+  res.status(503).json({ error });
+}
 });
 
 export default router;
