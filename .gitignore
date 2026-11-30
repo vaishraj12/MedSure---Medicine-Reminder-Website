@@ -1,0 +1,14 @@
+# Frontend 
+client/node_modules/
+dist/
+
+# Backend
+server/node_modules/
+
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
+server/.env

@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Page background: soft colour glows + a tile of tiny medical doodles
+   (plus signs, a capsule, a tablet, a squiggle). The tile is an inline SVG. */
+.app-bg {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(40rem 28rem at 100% -5%, rgb(14 165 233 / 0.14), transparent 60%),
+    radial-gradient(34rem 26rem at -5% 105%, rgb(99 102 241 / 0.1), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220' fill='none' stroke='%230284c7' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg opacity='.22'%3E%3Cpath d='M34 26v20M24 36h20'/%3E%3Cg transform='rotate(-35 150 44)'%3E%3Crect x='130' y='36' width='40' height='16' rx='8'/%3E%3Cpath d='M150 36v16'/%3E%3C/g%3E%3Ccircle cx='186' cy='128' r='6'/%3E%3Ccircle cx='62' cy='138' r='11'/%3E%3Cpath d='M54 138h16'/%3E%3Cpath d='M150 186v14M143 193h14'/%3E%3Cpath d='M16 98q8-9 16 0t16 0'/%3E%3Ccircle cx='112' cy='112' r='2.5' fill='%230284c7'/%3E%3Ccircle cx='96' cy='196' r='2.5' fill='%230284c7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Respect users who turn off animations in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printing: only the report is printed */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    height: auto !important;
+    background: #fff !important;
+  }
+  /* Hide everything that is not the report (or does not contain it) */
+  body *:not(#print-area):not(#print-area *):not(:has(#print-area)) {
+    display: none !important;
+  }
+  .app-bg {
+    background: none !important;
+    padding-left: 0 !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  #print-area {
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+}
