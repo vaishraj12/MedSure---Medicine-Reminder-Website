@@ -34,6 +34,9 @@ MedSure is a full-stack medicine reminder application that helps users manage th
 ### AI Assistant
 ![AI Assistant](screenshots/Assistant-page.png)
 
+## Project Demo
+
+[▶ Watch MedSure Demo](https://youtu.be/sqzKb6iMqPw)
 
 ## Tech Stack
 
